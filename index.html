@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<style>
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f5;
+}
+
+
+#form {
+    background-color: #ffffff;
+    
+    display: flex;
+    padding: 40px;
+    border: 1px solid #c3a1e0;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(102, 51, 153, 0.15);
+    
+    justify-content: center;
+    flex-direction: column;
+    width: 350px;
+    align-items: center;
+    height: auto;
+}
+
+
+.form-group {
+    width: 100%;
+    margin-bottom: 20px; 
+}
+
+
+.form-control {
+    background-color: #fff;
+    height: 45px;
+    border: 1px solid #ddd; 
+    border-radius: 6px;
+    width: 100%; 
+    padding: 0 15px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+
+.form-control:focus {
+    border-color: #8a2be2;
+    outline: none;
+}
+
+
+input[type="submit"] {
+    background-color: #8a2be2; 
+    color: white; 
+    height: 50px;
+    border: none;
+    border-radius: 6px;
+    width: 100%; 
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    text-transform: none; 
+    padding: 0;
+    margin-top: 10px; 
+}
+
+
+input[type="submit"]:hover {
+    background-color: #6a1ba3; 
+}
+
+
+.msg-error {
+    display: block; 
+    color: #ff4500; 
+    font-size: 13px;
+    margin-top: 5px;
+    height: 15px; 
+}
+</style>
+<body>
+ <form action="todo.html"  method="get" class="form-container" id="regForm" novalidate>
+
+    <div id="form">
+
+        <div class="form-group">
+
+            <input type="text" id="username" name="username" class="form-control" placeholder="Username..">
+
+            <div>
+
+                <span class="msg-error" id="username-error"></span>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <input type="text" id="email" name="email" class="form-control" placeholder="Email..">
+
+            <div>
+
+                <span class="msg-error" id="email-error"></span>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <input type="text" id="phone" name="phone" class="form-control" placeholder="Phone..">
+
+            <div>
+
+                <span class="msg-error" id="phone-error"></span>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <input type="text" id="password" name="password" class="form-control" placeholder="Password..">
+
+            <div>
+
+                <span class="msg-error" id="password-error"></span>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <input type="text" id="cpassword" name="cpassword" class="form-control" placeholder="comfirm Password..">
+
+            <div>
+
+                <span class="msg-error" id="confirm-error"></span>
+
+            </div>
+
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;" id="buttom">
+
+            <input type="submit" name="save" value="Register">
+
+        </div>
+
+
+
+</form>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

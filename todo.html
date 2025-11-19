@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TO DO LIST</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    td {
+      background-color: purple;
+      color: white;
+      font-weight: bold;
+      padding: 10px;
+      border: 2px solid black;
+      text-align: center;
+    }
+
+    table {
+      width: 80%;
+      margin: 50px 10%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background-color: #4b004b;
+      color: white;
+      padding: 10px;
+      border: 2px solid black;
+    }
+
+    input[type="text"] {
+      width: 400px;
+      height: 30px;
+      font-size: 16px;
+      padding-left: 10px;
+    }
+
+    button {
+      height: 36px;
+      padding: 0 15px;
+      font-size: 16px;
+      background-color: purple;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: darkmagenta;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: lightgray;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 align="center" style="color: purple; margin-bottom: 50px;">TO DO LIST</h1>
+
+  <div style="display: flex; justify-content: center; gap: 20px;">
+    <input type="text" placeholder="Enter Task Name" id="task">
+    <button id="add">Add A Task</button>
+  </div>
+
+  <table id="table">
+    <thead>
+      <tr>
+        <th>Done</th>
+        <th>Task</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody id="table-body">
+    </tbody>
+  </table>
+
+  <script>
+    const taskInput = document.getElementById("task");
+    const addButton = document.getElementById("add");
+    const tableBody = document.getElementById("table-body");
+
+    addButton.onclick = function () {
+      const taskText = taskInput.value.trim();
+
+      if (taskText === "") {
+        alert("Please enter a task name.");
+        return;
+      }
+
+      const newRow = document.createElement("tr");
+
+      const checkCell = document.createElement("td");
+      const checkBox = document.createElement("input");
+      checkBox.type = "checkbox";
+      checkCell.appendChild(checkBox);
+
+      const taskCell = document.createElement("td");
+      taskCell.textContent = taskText;
+
+      checkBox.onchange = function () {
+        if (checkBox.checked) {
+          taskCell.classList.add("done");
+        } else {
+          taskCell.classList.remove("done");
+        }
+      };
+
+      const deleteCell = document.createElement("td");
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "Delete";
+      deleteButton.onclick = function () {
+        const confirmDelete = confirm("Are you sure you want to delete this task?");
+        if (confirmDelete) {
+          tableBody.removeChild(newRow);
+        }
+      };
+      deleteCell.appendChild(deleteButton);
+
+      newRow.appendChild(checkCell);
+      newRow.appendChild(taskCell);
+      newRow.appendChild(deleteCell);
+
+      tableBody.appendChild(newRow);
+
+      taskInput.value = "";
+    };
+  </script>
+
+</body>
+</html>
